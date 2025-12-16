@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业心理测试 - 探索真实的自己</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#64748b',
+                        accent: '#8b5cf6',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                        'pulse-light': 'pulseLight 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        pulseLight: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 hover:bg-blue-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 hover:bg-slate-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-opacity-50;
+            }
+            .input-primary {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+            }
+            .option-card {
+                @apply border border-gray-200 rounded-lg p-4 cursor-pointer transition-all duration-300 hover:border-primary hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50;
+            }
+            .option-card-selected {
+                @apply border-primary bg-blue-50 ring-2 ring-primary ring-opacity-50;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-brain text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-dark">心理探索</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">关于我们</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">更多测试</a>
+                <a href="#" class="text-gray-600 hover:text-primary transition-colors">联系我们</a>
+            </div>
+            <button class="md:hidden text-gray-600 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 介绍面板 -->
+        <section id="intro-panel" class="animate-fade-in">
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="relative h-48 bg-gradient-to-r from-blue-500 to-purple-600">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <h1 class="text-3xl md:text-4xl font-bold text-white text-shadow">
+                            人格特质探索测试
+                        </h1>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-white to-transparent"></div>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-semibold text-dark mb-3">测试介绍</h2>
+                        <p class="text-gray-600 leading-relaxed">
+                            本测试基于大五人格理论（Big Five Personality Traits），旨在帮助您了解自己的性格特点。通过回答10道精心设计的问题，您将获得关于开放性（Openness）、尽责性（Conscientiousness）、外向性（Extraversion）、宜人性（Agreeableness）和神经质（Neuroticism）五个维度的详细分析。
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-light rounded-lg p-5 card-hover">
+                            <div class="flex items-center mb-3">
+                                <i class="fa fa-clock-o text-primary text-xl mr-3"></i>
+                                <h3 class="text-lg font-medium text-dark">测试时长</h3>
+                            </div>
+                            <p class="text-gray-600">约5-10分钟，根据您的思考深度可能有所不同</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-lg p-5 card-hover">
+                            <div class="flex items-center mb-3">
+                                <i class="fa fa-users text-primary text-xl mr-3"></i>
+                                <h3 class="text-lg font-medium text-dark">适用人群</h3>
+                            </div>
+                            <p class="text-gray-600">18岁以上成年人，希望了解自己性格特点的人群</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-lg p-5 card-hover">
+                            <div class="flex items-center mb-3">
+                                <i class="fa fa-line-chart text-primary text-xl mr-3"></i>
+                                <h3 class="text-lg font-medium text-dark">测试价值</h3>
+                            </div>
+                            <p class="text-gray-600">帮助您更好地了解自己，改善人际关系，选择适合的职业发展方向</p>
+                        </div>
+                        
+                        <div class="bg-light rounded-lg p-5 card-hover">
+                            <div class="flex items-center mb-3">
+                                <i class="fa fa-shield text-primary text-xl mr-3"></i>
+                                <h3 class="text-lg font-medium text-dark">隐私保障</h3>
+                            </div>
+                            <p class="text-gray-600">我们承诺保护您的个人信息和测试结果，不会向任何第三方分享</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button id="start-test-btn" class="btn-primary text-lg">
+                            开始测试
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 兑换码验证面板 -->
+        <section id="verification-panel" class="hidden animate-fade-in">
+            <div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6 md:p-8">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-primary mb-4">
+                        <i class="fa fa-key text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-semibold text-dark">兑换码验证</h2>
+                    <p class="text-gray-600 mt-2">请输入兑换码以解锁完整测试内容</p>
+                </div>
+                
+                <form id="verification-form" class="space-y-4">
+                    <div>
+                        <label for="access-code" class="block text-sm font-medium text-gray-700 mb-1">兑换码</label>
+                        <input type="text" id="access-code" class="input-primary" placeholder="请输入6位兑换码" maxlength="6">
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn-primary w-full">
+                            验证
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="verification-error" class="hidden mt-4 p-3 bg-red-50 text-red-600 rounded-lg text-center">
+                    <i class="fa fa-exclamation-circle mr-2"></i>
+                    <span>无效的兑换码，请重新输入</span>
+                </div>
+                
+                <div class="mt-6 text-center text-sm text-gray-500">
+                    <p>提示：以下是10个可用的测试兑换码</p>
+                    <div id="demo-codes" class="mt-2 grid grid-cols-2 gap-2 text-center">
+                        <!-- 兑换码将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测试题库面板 -->
+        <section id="test-panel" class="hidden animate-fade-in">
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-primary text-white p-4">
+                    <div class="container mx-auto flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-semibold">人格特质探索测试</h2>
+                            <p class="text-sm opacity-90">第 <span id="current-question-number">1</span> 题，共 10 题</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm opacity-90">剩余时间</div>
+                            <div id="timer" class="font-mono text-lg">05:00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <div id="question-container">
+                        <!-- 问题将通过JavaScript动态生成 -->
+                    </div>
+                    
+                    <div class="mt-8 flex justify-between">
+                        <button id="prev-question-btn" class="btn-secondary opacity-50 cursor-not-allowed" disabled>
+                            <i class="fa fa-arrow-left mr-2"></i>上一题
+                        </button>
+                        <button id="next-question-btn" class="btn-primary">
+                            下一题<i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果解析面板 -->
+        <section id="result-panel" class="hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-6 text-center">
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">您的测试结果</h2>
+                    <p class="text-white opacity-90 mt-2">基于大五人格理论的详细分析</p>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <!-- 结果摘要 -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark mb-4">结果摘要</h3>
+                        <div class="bg-light rounded-lg p-5">
+                            <p id="result-summary" class="text-gray-700 leading-relaxed">
+                                <!-- 结果摘要将通过JavaScript动态生成 -->
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 五维图表 -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark mb-4">五维人格分析</h3>
+                        <div class="bg-light rounded-lg p-5">
+                            <canvas id="personality-chart" height="300"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 详细解析 -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark mb-4">详细解析</h3>
+                        <div id="detailed-analysis" class="space-y-6">
+                            <!-- 详细解析将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 建议 -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark mb-4">发展建议</h3>
+                        <div class="bg-light rounded-lg p-5">
+                            <ul id="development-suggestions" class="list-disc pl-5 space-y-2 text-gray-700">
+                                <!-- 建议将通过JavaScript动态生成 -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center space-x-4">
+                        <button id="save-result-btn" class="btn-secondary">
+                            <i class="fa fa-download mr-2"></i>保存结果
+                        </button>
+                        <button id="share-result-btn" class="btn-primary">
+                            <i class="fa fa-share-alt mr-2"></i>分享结果
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">关于我们</h3>
+                    <p class="text-gray-300 text-sm">
+                        我们致力于提供专业、科学的心理测试服务，帮助人们更好地了解自己，实现个人成长。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">关于我们</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">更多测试</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系我们</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope-o mr-2 text-gray-400"></i>
+                            <span class="text-gray-300">contact@psychology-explore.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-2 text-gray-400"></i>
+                            <span class="text-gray-300">400-123-4567</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
+                <p>&copy; 2025 心理探索. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- 主脚本 -->
+    <script>
+        // 全局变量
+        const validAccessCodes = [
+            'PSYCH1', 'MINDS2', 'THINK3', 'BRAIN4', 'SOUL5',
+            'MIND6', 'PSYCH7', 'THOUG8', 'BRAI9N', 'SOUL10'
+        ];
+        
+        const questions = [
+            {
+                id: 1,
+                text: "在社交场合中，你通常是怎样的状态？",
+                options: [
+                    { id: 'A', text: "非常活跃，喜欢成为焦点", score: { openness: 0, conscientiousness: 0, extraversion: 5, agreeableness: 2, neuroticism: 0 } },
+                    { id: 'B', text: "比较活跃，但也享受倾听", score: { openness: 0, conscientiousness: 0, extraversion: 3, agreeableness: 3, neuroticism: 0 } },
+                    { id: 'C', text: "倾向于安静，观察周围的人", score: { openness: 2, conscientiousness: 1, extraversion: 1, agreeableness: 2, neuroticism: 1 } },
+                    { id: 'D', text: "更喜欢独处，避免成为焦点", score: { openness: 1, conscientiousness: 0, extraversion: 0, agreeableness: 1, neuroticism: 2 } }
+                ]
+            },
+            {
+                id: 2,
+                text: "当面对新的想法或体验时，你通常的反应是？",
+                options: [
+                    { id: 'A', text: "非常开放，乐于尝试新事物", score: { openness: 5, conscientiousness: 0, extraversion: 2, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "比较开放，但会先评估风险", score: { openness: 3, conscientiousness: 2, extraversion: 1, agreeableness: 0, neuroticism: 1 } },
+                    { id: 'C', text: "谨慎对待，倾向于熟悉的事物", score: { openness: 1, conscientiousness: 3, extraversion: 0, agreeableness: 0, neuroticism: 2 } },
+                    { id: 'D', text: "非常谨慎，喜欢保持现状", score: { openness: 0, conscientiousness: 5, extraversion: 0, agreeableness: 0, neuroticism: 3 } }
+                ]
+            },
+            {
+                id: 3,
+                text: "当你需要完成一项重要任务时，你会怎么做？",
+                options: [
+                    { id: 'A', text: "立即开始，制定详细计划并严格执行", score: { openness: 0, conscientiousness: 5, extraversion: 0, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "先做计划，然后按部就班地完成", score: { openness: 0, conscientiousness: 4, extraversion: 0, agreeableness: 1, neuroticism: 0 } },
+                    { id: 'C', text: "边做边计划，灵活调整", score: { openness: 2, conscientiousness: 2, extraversion: 1, agreeableness: 0, neuroticism: 1 } },
+                    { id: 'D', text: "最后一刻冲刺，压力下表现更好", score: { openness: 1, conscientiousness: 0, extraversion: 2, agreeableness: 0, neuroticism: 3 } }
+                ]
+            },
+            {
+                id: 4,
+                text: "当与他人意见不合时，你通常会？",
+                options: [
+                    { id: 'A', text: "直接表达自己的观点，坚持己见", score: { openness: 1, conscientiousness: 1, extraversion: 3, agreeableness: 0, neuroticism: 2 } },
+                    { id: 'B', text: "表达自己的观点，但也愿意倾听他人", score: { openness: 2, conscientiousness: 1, extraversion: 2, agreeableness: 2, neuroticism: 0 } },
+                    { id: 'C', text: "倾向于妥协，避免冲突", score: { openness: 0, conscientiousness: 0, extraversion: 0, agreeableness: 5, neuroticism: 1 } },
+                    { id: 'D', text: "避免争论，保持沉默", score: { openness: 0, conscientiousness: 0, extraversion: 0, agreeableness: 3, neuroticism: 3 } }
+                ]
+            },
+            {
+                id: 5,
+                text: "在面对压力或挑战时，你通常的反应是？",
+                options: [
+                    { id: 'A', text: "保持冷静，理性分析问题", score: { openness: 1, conscientiousness: 3, extraversion: 1, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "感到有些压力，但能应对", score: { openness: 0, conscientiousness: 2, extraversion: 0, agreeableness: 1, neuroticism: 2 } },
+                    { id: 'C', text: "压力较大，需要时间调整", score: { openness: 0, conscientiousness: 0, extraversion: 1, agreeableness: 1, neuroticism: 4 } },
+                    { id: 'D', text: "容易焦虑，需要他人支持", score: { openness: 0, conscientiousness: 0, extraversion: 0, agreeableness: 2, neuroticism: 5 } }
+                ]
+            },
+            {
+                id: 6,
+                text: "你对艺术、音乐或文学的兴趣程度如何？",
+                options: [
+                    { id: 'A', text: "非常感兴趣，经常参与或创作", score: { openness: 5, conscientiousness: 0, extraversion: 1, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "比较感兴趣，会欣赏和学习", score: { openness: 4, conscientiousness: 1, extraversion: 0, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'C', text: "有一定兴趣，但不深入", score: { openness: 2, conscientiousness: 0, extraversion: 1, agreeableness: 1, neuroticism: 0 } },
+                    { id: 'D', text: "不太感兴趣，更喜欢实用的东西", score: { openness: 0, conscientiousness: 3, extraversion: 0, agreeableness: 0, neuroticism: 0 } }
+                ]
+            },
+            {
+                id: 7,
+                text: "在团队合作中，你通常扮演什么角色？",
+                options: [
+                    { id: 'A', text: "领导者，负责组织和决策", score: { openness: 1, conscientiousness: 3, extraversion: 5, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "协调者，促进团队沟通", score: { openness: 0, conscientiousness: 2, extraversion: 2, agreeableness: 4, neuroticism: 0 } },
+                    { id: 'C', text: "执行者，认真完成任务", score: { openness: 0, conscientiousness: 5, extraversion: 0, agreeableness: 2, neuroticism: 0 } },
+                    { id: 'D', text: "创意者，提供新想法", score: { openness: 5, conscientiousness: 0, extraversion: 1, agreeableness: 0, neuroticism: 1 } }
+                ]
+            },
+            {
+                id: 8,
+                text: "你对自己的情绪表达程度如何？",
+                options: [
+                    { id: 'A', text: "非常开放，直接表达情绪", score: { openness: 2, conscientiousness: 0, extraversion: 5, agreeableness: 0, neuroticism: 2 } },
+                    { id: 'B', text: "比较开放，愿意表达情绪", score: { openness: 1, conscientiousness: 0, extraversion: 3, agreeableness: 1, neuroticism: 1 } },
+                    { id: 'C', text: "适度表达，有所保留", score: { openness: 0, conscientiousness: 1, extraversion: 1, agreeableness: 2, neuroticism: 1 } },
+                    { id: 'D', text: "很少表达，保持克制", score: { openness: 0, conscientiousness: 2, extraversion: 0, agreeableness: 1, neuroticism: 3 } }
+                ]
+            },
+            {
+                id: 9,
+                text: "你对新的学习机会的态度是？",
+                options: [
+                    { id: 'A', text: "非常积极，渴望学习新知识", score: { openness: 5, conscientiousness: 2, extraversion: 2, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "比较积极，愿意学习实用知识", score: { openness: 3, conscientiousness: 3, extraversion: 1, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'C', text: "按需学习，只学习必要的内容", score: { openness: 1, conscientiousness: 2, extraversion: 0, agreeableness: 1, neuroticism: 0 } },
+                    { id: 'D', text: "倾向于使用已有的知识和技能", score: { openness: 0, conscientiousness: 1, extraversion: 0, agreeableness: 0, neuroticism: 1 } }
+                ]
+            },
+            {
+                id: 10,
+                text: "你对未来的态度是？",
+                options: [
+                    { id: 'A', text: "充满期待，积极规划未来", score: { openness: 2, conscientiousness: 4, extraversion: 3, agreeableness: 0, neuroticism: 0 } },
+                    { id: 'B', text: "谨慎乐观，做好准备", score: { openness: 1, conscientiousness: 3, extraversion: 1, agreeableness: 1, neuroticism: 0 } },
+                    { id: 'C', text: "随遇而安，不太规划", score: { openness: 2, conscientiousness: 0, extraversion: 1, agreeableness: 2, neuroticism: 1 } },
+                    { id: 'D', text: "有些担忧，不确定", score: { openness: 0, conscientiousness: 0, extraversion: 0, agreeableness: 0, neuroticism: 5 } }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let remainingTime = 300; // 5分钟 = 300秒
+
+        // DOM元素
+        const introPanel = document.getElementById('intro-panel');
+        const verificationPanel = document.getElementById('verification-panel');
+        const testPanel = document.getElementById('test-panel');
+        const resultPanel = document.getElementById('result-panel');
+        
+        const startTestBtn = document.getElementById('start-test-btn');
+        const verificationForm = document.getElementById('verification-form');
+        const accessCodeInput = document.getElementById('access-code');
+        const verificationError = document.getElementById('verification-error');
+        const demoCodesContainer = document.getElementById('demo-codes');
+        
+        const questionContainer = document.getElementById('question-container');
+        const currentQuestionNumber = document.getElementById('current-question-number');
+        const timerElement = document.getElementById('timer');
+        const prevQuestionBtn = document.getElementById('prev-question-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        
+        const resultSummary = document.getElementById('result-summary');
+        const detailedAnalysis = document.getElementById('detailed-analysis');
+        const developmentSuggestions = document.getElementById('development-suggestions');
+        const saveResultBtn = document.getElementById('save-result-btn');
+        const shareResultBtn = document.getElementById('share-result-btn');
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 生成演示兑换码
+            generateDemoCodes();
+            
+            // 绑定事件
+            startTestBtn.addEventListener('click', showVerificationPanel);
+            verificationForm.addEventListener('submit', verifyAccessCode);
+            prevQuestionBtn.addEventListener('click', showPreviousQuestion);
+            nextQuestionBtn.addEventListener('click', showNextQuestion);
+            saveResultBtn.addEventListener('click', saveResult);
+            shareResultBtn.addEventListener('click', shareResult);
+        });
+
+        // 生成演示兑换码
+        function generateDemoCodes() {
+            validAccessCodes.forEach((code, index) => {
+                const codeElement = document.createElement('div');
+                codeElement.className = 'bg-gray-100 rounded px-2 py-1 text-gray-700 text-sm';
+                codeElement.textContent = code;
+                codeElement.addEventListener('click', () => {
+                    accessCodeInput.value = code;
+                });
+                demoCodesContainer.appendChild(codeElement);
+            });
+        }
+
+        // 显示验证面板
+        function showVerificationPanel() {
+            introPanel.classList.add('hidden');
+            verificationPanel.classList.remove('hidden');
+            accessCodeInput.focus();
+        }
+
+        // 验证兑换码
+        function verifyAccessCode(e) {
+            e.preventDefault();
+            const code = accessCodeInput.value.trim().toUpperCase();
+            
+            if (validAccessCodes.includes(code)) {
+                verificationError.classList.add('hidden');
+                showTestPanel();
+            } else {
+                verificationError.classList.remove('hidden');
+                accessCodeInput.classList.add('border-red-500');
+                setTimeout(() => {
+                    accessCodeInput.classList.remove('border-red-500');
+                }, 2000);
+            }
+        }
+
+        // 显示测试面板
+        function showTestPanel() {
+            verificationPanel.classList.add('hidden');
+            testPanel.classList.remove('hidden');
+            
+            // 初始化用户答案数组
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // 显示第一题
+            showQuestion(0);
+            
+            // 启动计时器
+            startTimer();
+        }
+
+        // 显示问题
+        function showQuestion(index) {
+            currentQuestionIndex = index;
+            const question = questions[index];
+            
+            // 更新问题编号
+            currentQuestionNumber.textContent = index + 1;
+            
+            // 构建问题HTML
+            let questionHTML = `
+                <div class="mb-6">
+                    <h3 class="text-xl font-medium text-dark mb-4">${question.text}</h3>
+                    <div class="space-y-3">
+            `;
+            
+            // 添加选项
+            question.options.forEach(option => {
+                const isSelected = userAnswers[index] === option.id;
+                const optionClass = isSelected ? 'option-card option-card-selected' : 'option-card';
+                
+                questionHTML += `
+                    <div class="${optionClass}" data-option-id="${option.id}">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 ${isSelected ? 'border-primary bg-primary text-white' : ''}">
+                                ${isSelected ? '<i class="fa fa-check text-xs"></i>' : option.id}
+                            </div>
+                            <span class="text-gray-700">${option.text}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            questionHTML += `
+                    </div>
+                </div>
+            `;
+            
+            // 更新问题容器
+            questionContainer.innerHTML = questionHTML;
+            
+            // 绑定选项点击事件
+            const optionCards = document.querySelectorAll('.option-card');
+            optionCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    selectOption(card.dataset.optionId);
+                });
+            });
+            
+            // 更新导航按钮状态
+            updateNavigationButtons();
+        }
+
+        // 选择选项
+        function selectOption(optionId) {
+            userAnswers[currentQuestionIndex] = optionId;
+            
+            // 更新选项UI
+            const optionCards = document.querySelectorAll('.option-card');
+            optionCards.forEach(card => {
+                if (card.dataset.optionId === optionId) {
+                    card.classList.add('option-card-selected');
+                    card.querySelector('.w-6').classList.add('border-primary', 'bg-primary', 'text-white');
+                    card.querySelector('.w-6').innerHTML = '<i class="fa fa-check text-xs"></i>';
+                } else {
+                    card.classList.remove('option-card-selected');
+                    card.querySelector('.w-6').classList.remove('border-primary', 'bg-primary', 'text-white');
+                    card.querySelector('.w-6').textContent = card.dataset.optionId;
+                }
+            });
+            
+            // 如果是最后一题且已选择，更改按钮文本
+            if (currentQuestionIndex === questions.length - 1 && optionId) {
+                nextQuestionBtn.innerHTML = '提交测试 <i class="fa fa-check ml-2"></i>';
+            } else {
+                nextQuestionBtn.innerHTML = '下一题 <i class="fa fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            // 上一题按钮
+            if (currentQuestionIndex === 0) {
+                prevQuestionBtn.disabled = true;
+                prevQuestionBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevQuestionBtn.disabled = false;
+                prevQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            // 下一题按钮
+            if (currentQuestionIndex === questions.length - 1) {
+                nextQuestionBtn.innerHTML = userAnswers[currentQuestionIndex] ? 
+                    '提交测试 <i class="fa fa-check ml-2"></i>' : 
+                    '下一题 <i class="fa fa-arrow-right ml-2"></i>';
+            } else {
+                nextQuestionBtn.innerHTML = '下一题 <i class="fa fa-arrow-right ml-2"></i>';
+            }
+        }
+
+        // 显示上一题
+        function showPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                showQuestion(currentQuestionIndex - 1);
+            }
+        }
+
+        // 显示下一题或提交
+        function showNextQuestion() {
+            // 如果当前题未选择，提示用户
+            if (!userAnswers[currentQuestionIndex]) {
+                const optionCards = document.querySelectorAll('.option-card');
+                optionCards.forEach(card => {
+                    card.classList.add('border-red-300');
+                    setTimeout(() => {
+                        card.classList.remove('border-red-300');
+                    }, 1000);
+                });
+                return;
+            }
+            
+            // 如果是最后一题，提交测试
+            if (currentQuestionIndex === questions.length - 1) {
+                submitTest();
+            } else {
+                // 否则显示下一题
+                showQuestion(currentQuestionIndex + 1);
+            }
+        }
+
+        // 启动计时器
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                updateTimerDisplay();
+                
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        // 更新计时器显示
+        function updateTimerDisplay() {
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // 时间少于1分钟时，显示红色
+            if (remainingTime <= 60) {
+                timerElement.classList.add('text-red-500');
+            } else {
+                timerElement.classList.remove('text-red-500');
+            }
+        }
+
+        // 提交测试
+        function submitTest() {
+            // 停止计时器
+            clearInterval(timerInterval);
+            
+            // 计算得分
+            const scores = calculateScores();
+            
+            // 显示结果
+            showResult(scores);
+        }
+
+        // 计算得分
+        function calculateScores() {
+            const scores = {
+                openness: 0,
+                conscientiousness: 0,
+                extraversion: 0,
+                agreeableness: 0,
+                neuroticism: 0
+            };
+            
+            // 遍历用户答案
+            userAnswers.forEach((optionId, questionIndex) => {
+                if (optionId) {
+                    const question = questions[questionIndex];
+                    const selectedOption = question.options.find(option => option.id === optionId);
+                    
+                    // 累加各维度得分
+                    for (const dimension in selectedOption.score) {
+                        scores[dimension] += selectedOption.score[dimension];
+                    }
+                }
+            });
+            
+            return scores;
+        }
+
+        // 显示结果
+        function showResult(scores) {
+            testPanel.classList.add('hidden');
+            resultPanel.classList.remove('hidden');
+            
+            // 生成结果摘要
+            generateResultSummary(scores);
+            
+            // 生成详细分析
+            generateDetailedAnalysis(scores);
+            
+            // 生成发展建议
+            generateDevelopmentSuggestions(scores);
+            
+            // 生成图表
+            generatePersonalityChart(scores);
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 生成结果摘要
+        function generateResultSummary(scores) {
+            // 找出最高分的维度
+            let maxScore = 0;
+            let dominantTrait = '';
+            
+            for (const trait in scores) {
+                if (scores[trait] > maxScore) {
+                    maxScore = scores[trait];
+                    dominantTrait = trait;
+                }
+            }
+            
+            // 根据最高分维度生成摘要
+            let summary = '';
+            
+            switch (dominantTrait) {
+                case 'openness':
+                    summary = `您在开放性（Openness）维度得分最高，表明您具有丰富的想象力、好奇心和创造力。您喜欢探索新想法，欣赏艺术和美学体验，思维方式灵活多变。这种特质使您在需要创新和创造力的领域表现出色。`;
+                    break;
+                case 'conscientiousness':
+                    summary = `您在尽责性（Conscientiousness）维度得分最高，表明您是一个有条理、可靠且自律的人。您倾向于制定计划并坚持执行，注重细节和准确性，有强烈的责任感。这种特质使您在需要组织和规划的领域表现出色。`;
+                    break;
+                case 'extraversion':
+                    summary = `您在外向性（Extraversion）维度得分最高，表明您是一个活跃、自信且善于社交的人。您喜欢与人交往，充满活力，享受成为焦点。这种特质使您在需要沟通和领导的领域表现出色。`;
+                    break;
+                case 'agreeableness':
+                    summary = `您在宜人性（Agreeableness）维度得分最高，表明您是一个友善、合作且富有同情心的人。您重视与他人的和谐关系，愿意帮助他人，善于理解他人的感受。这种特质使您在需要团队合作和人际互动的领域表现出色。`;
+                    break;
+                case 'neuroticism':
+                    summary = `您在神经质（Neuroticism）维度得分较高，表明您对情绪波动比较敏感，可能更容易感到焦虑、压力或担忧。这并不一定是缺点，它使您对周围环境更加敏感，能够更快地察觉潜在的问题或威胁。`;
+                    break;
+            }
+            
+            resultSummary.textContent = summary;
+        }
+
+        // 生成详细分析
+        function generateDetailedAnalysis(scores) {
+            // 各维度的详细解释
+            const traitExplanations = {
+                openness: {
+                    name: '开放性（Openness）',
+                    description: '开放性反映了一个人对新经验、新想法的接受程度和欣赏能力。',
+                    high: '高分表明您具有丰富的想象力、好奇心和创造力。您喜欢探索新想法，欣赏艺术和美学体验，思维方式灵活多变。',
+                    low: '低分表明您更加务实、传统，喜欢熟悉和具体的事物。您可能更倾向于遵循已有的规则和方法。'
+                },
+                conscientiousness: {
+                    name: '尽责性（Conscientiousness）',
+                    description: '尽责性反映了一个人的自律程度、组织能力和目标导向性。',
+                    high: '高分表明您是一个有条理、可靠且自律的人。您倾向于制定计划并坚持执行，注重细节和准确性，有强烈的责任感。',
+                    low: '低分表明您更加灵活、随性，喜欢即兴发挥。您可能不太喜欢严格的计划和规则，更注重当下的体验。'
+                },
+                extraversion: {
+                    name: '外向性（Extraversion）',
+                    description: '外向性反映了一个人在社交互动中的能量水平和表达方式。',
+                    high: '高分表明您是一个活跃、自信且善于社交的人。您喜欢与人交往，充满活力，享受成为焦点。',
+                    low: '低分表明您更加内向、安静，喜欢独处或小范围的社交活动。您可能更注重内心的思考和感受。'
+                },
+                agreeableness: {
+                    name: '宜人性（Agreeableness）',
+                    description: '宜人性反映了一个人在人际关系中的合作程度和对他人的态度。',
+                    high: '高分表明您是一个友善、合作且富有同情心的人。您重视与他人的和谐关系，愿意帮助他人，善于理解他人的感受。',
+                    low: '低分表明您更加直接、竞争性强，可能更注重自己的观点和利益。您在谈判和决策时可能更加客观和理性。'
+                },
+                neuroticism: {
+                    name: '神经质（Neuroticism）',
+                    description: '神经质反映了一个人情绪稳定性和对压力的反应程度。',
+                    high: '高分表明您对情绪波动比较敏感，可能更容易感到焦虑、压力或担忧。这使您对周围环境更加敏感，能够更快地察觉潜在的问题。',
+                    low: '低分表明您情绪更加稳定，能够在压力下保持冷静。您可能更容易适应变化，面对挑战时更加从容。'
+                }
+            };
+            
+            // 清空容器
+            detailedAnalysis.innerHTML = '';
+            
+            // 为每个维度生成分析
+            for (const trait in scores) {
+                const explanation = traitExplanations[trait];
+                const score = scores[trait];
+                const maxPossibleScore = questions.length * 5; // 每题最高5分
+                const percentage = Math.round((score / maxPossibleScore) * 100);
+                
+                // 判断是高分还是低分
+                const isHigh = percentage >= 60;
+                const analysisText = isHigh ? explanation.high : explanation.low;
+                
+                // 创建分析元素
+                const analysisElement = document.createElement('div');
+                analysisElement.className = 'bg-light rounded-lg p-5';
+                
+                // 构建HTML
+                analysisElement.innerHTML = `
+                    <h4 class="text-lg font-medium text-dark mb-2">${explanation.name}</h4>
+                    <p class="text-gray-500 text-sm mb-3">${explanation.description}</p>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">得分：${score}/${maxPossibleScore}</span>
+                            <span class="text-gray-600">${percentage}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">${analysisText}</p>
+                `;
+                
+                detailedAnalysis.appendChild(analysisElement);
+            }
+        }
+
+        // 生成发展建议
+        function generateDevelopmentSuggestions(scores) {
+            // 清空容器
+            developmentSuggestions.innerHTML = '';
+            
+            // 根据各维度得分生成建议
+            const suggestions = [];
+            
+            // 开放性建议
+            if (scores.openness < 15) {
+                suggestions.push('尝试探索新的兴趣爱好或活动，拓展自己的视野和经验。');
+                suggestions.push('阅读不同类型的书籍，接触不同的文化和思想。');
+            } else {
+                suggestions.push('将您的创造力和想象力用于实际问题的解决，将想法转化为行动。');
+            }
+            
+            // 尽责性建议
+            if (scores.conscientiousness < 15) {
+                suggestions.push('制定明确的目标和计划，并尝试按计划执行，提高自己的组织能力和执行力。');
+                suggestions.push('培养良好的时间管理习惯，避免拖延。');
+            } else {
+                suggestions.push('在保持条理性的同时，也给自己一些灵活性和 spontaneity 的空间。');
+            }
+            
+            // 外向性建议
+            if (scores.extraversion < 15) {
+                suggestions.push('尝试参与更多的社交活动，逐步扩大自己的社交圈。');
+                suggestions.push('练习表达自己的想法和感受，提高沟通能力。');
+            } else {
+                suggestions.push('学会倾听他人，给他人表达的空间，平衡自己的表达和倾听。');
+            }
+            
+            // 宜人性建议
+            if (scores.agreeableness < 15) {
+                suggestions.push('尝试从他人的角度思考问题，培养同理心和理解能力。');
+                suggestions.push('在适当的时候学会妥协和合作，维护良好的人际关系。');
+            } else {
+                suggestions.push('学会在必要时表达自己的需求和观点，避免过度妥协。');
+            }
+            
+            // 神经质建议
+            if (scores.neuroticism > 15) {
+                suggestions.push('学习一些放松和减压的技巧，如冥想、深呼吸或瑜伽。');
+                suggestions.push('培养积极的思维方式，学会理性地看待问题和挑战。');
+            } else {
+                suggestions.push('关注自己的情绪变化，不要忽视潜在的压力或问题信号。');
+            }
+            
+            // 添加通用建议
+            suggestions.push('记住，人格特质没有绝对的好坏，关键在于如何发挥自己的优势，改善自己的不足。');
+            suggestions.push('定期反思自己的行为和想法，持续学习和成长。');
+            
+            // 创建建议列表项
+            suggestions.forEach(suggestion => {
+                const li = document.createElement('li');
+                li.textContent = suggestion;
+                developmentSuggestions.appendChild(li);
+            });
+        }
+
+        // 生成人格图表
+        function generatePersonalityChart(scores) {
+            const ctx = document.getElementById('personality-chart').getContext('2d');
+            
+            // 准备数据
+            const labels = ['开放性', '尽责性', '外向性', '宜人性', '神经质'];
+            const data = [
+                scores.openness,
+                scores.conscientiousness,
+                scores.extraversion,
+                scores.agreeableness,
+                scores.neuroticism
+            ];
+            
+            // 计算百分比
+            const maxPossibleScore = questions.length * 5;
+            const percentages = data.map(score => Math.round((score / maxPossibleScore) * 100));
+            
+            // 创建图表
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '人格特质得分',
+                        data: percentages,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 保存结果
+        function saveResult() {
+            alert('测试结果已保存到您的账户。您可以在"我的测试"页面查看所有历史测试结果。');
+        }
+
+        // 分享结果
+        function shareResult() {
+            // 检查是否支持Web Share API
+            if (navigator.share) {
+                navigator.share({
+                    title: '我的人格特质测试结果',
+                    text: '我完成了人格特质探索测试，快来了解真实的自己！',
+                    url: window.location.href
+                })
+                .catch(err => {
+                    console.error('分享失败:', err);
+                    fallbackShare();
+                });
+            } else {
+                fallbackShare();
+            }
+        }
+
+        // 备用分享方法
+        function fallbackShare() {
+            // 创建一个包含分享选项的模态框
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-md w-full">
+                    <h3 class="text-xl font-semibold mb-4">分享测试结果</h3>
+                    <div class="flex justify-center space-x-6 mb-6">
+                        <a href="#" class="text-gray-600 hover:text-green-500 transition-colors">
+                            <i class="fa fa-weixin text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-red-500 transition-colors">
+                            <i class="fa fa-weibo text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">
+                            <i class="fa fa-qq text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-600 hover:text-blue-600 transition-colors">
+                            <i class="fa fa-link text-3xl"></i>
+                        </a>
+                    </div>
+                    <div class="text-center">
+                        <button id="close-share-modal" class="btn-secondary">关闭</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // 绑定关闭按钮事件
+            document.getElementById('close-share-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+        }
+    </script>
+</body>
+</html>
